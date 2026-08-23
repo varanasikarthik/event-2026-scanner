@@ -12,6 +12,9 @@
 
   <title>EVENT 2026 Scanner</title>
 
+
+  <!-- QR SCANNER LIBRARY -->
+
   <script
     src="https://unpkg.com/html5-qrcode"
     type="text/javascript">
@@ -24,146 +27,278 @@
       box-sizing: border-box;
     }
 
+
     body {
+
       margin: 0;
+
       padding: 20px;
-      font-family: Arial, sans-serif;
-      background: #f4f6f8;
-      color: #111827;
-      text-align: center;
+
+      font-family:
+        Arial,
+        sans-serif;
+
+      background:
+        #f4f6f8;
+
+      color:
+        #111827;
+
     }
+
 
     .container {
+
       width: 100%;
-      max-width: 680px;
+
+      max-width: 650px;
+
       margin: auto;
+
     }
+
 
     h1 {
-      margin: 10px 0 5px;
+
+      text-align: center;
+
+      margin:
+        10px 0 5px;
+
       font-size: 32px;
-      font-weight: 800;
+
     }
 
+
     h2 {
-      margin: 0 0 25px;
+
+      text-align: center;
+
+      margin:
+        0 0 25px;
+
       font-size: 24px;
+
     }
+
 
     select,
     button {
+
       width: 100%;
+
       padding: 16px;
+
       margin: 8px 0;
-      font-size: 17px;
+
       border-radius: 12px;
-      border: 1px solid #d1d5db;
+
+      font-size: 17px;
+
     }
+
 
     select {
-      background: white;
-      color: #111827;
+
+      background:
+        white;
+
+      border:
+        1px solid #ccc;
+
     }
+
 
     button {
-      background: #111827;
-      color: white;
+
       border: none;
-      font-weight: bold;
-      cursor: pointer;
+
+      background:
+        #111827;
+
+      color:
+        white;
+
+      font-weight:
+        bold;
+
+      cursor:
+        pointer;
+
     }
 
-    button:hover {
-      opacity: 0.92;
-    }
 
     button:disabled {
-      background: #999;
-      cursor: not-allowed;
+
+      background:
+        #999;
+
+      cursor:
+        not-allowed;
+
     }
 
-    #imageInput {
-      display: none;
+
+    #imageBtn {
+
+      background:
+        #374151;
+
     }
 
-    .imageButton {
-      background: #374151;
-    }
 
     #reader {
+
       width: 100%;
+
       max-width: 500px;
-      margin: 20px auto;
-      background: #000;
-      border-radius: 15px;
-      overflow: hidden;
-      min-height: 10px;
+
+      margin:
+        20px auto;
+
+      background:
+        #000;
+
+      border-radius:
+        15px;
+
+      overflow:
+        hidden;
+
     }
+
 
     #cameraStatus {
-      margin: 10px 0;
-      font-size: 15px;
-      color: #6b7280;
+
+      text-align:
+        center;
+
+      margin:
+        10px;
+
+      color:
+        #6b7280;
+
     }
+
 
     #result {
-      margin-top: 20px;
-      padding: 20px;
-      border-radius: 15px;
-      display: none;
-      font-size: 17px;
-      line-height: 1.5;
+
+      display:
+        none;
+
+      margin-top:
+        20px;
+
+      padding:
+        20px;
+
+      border-radius:
+        15px;
+
+      font-size:
+        17px;
+
     }
+
 
     .success {
-      background: #d1fae5;
-      color: #065f46;
+
+      background:
+        #d1fae5;
+
+      color:
+        #065f46;
+
     }
+
 
     .error {
-      background: #fee2e2;
-      color: #991b1b;
+
+      background:
+        #fee2e2;
+
+      color:
+        #991b1b;
+
     }
+
 
     .info {
-      background: #dbeafe;
-      color: #1e40af;
+
+      background:
+        #dbeafe;
+
+      color:
+        #1e40af;
+
     }
 
-    .warning {
-      background: #fef3c7;
-      color: #92400e;
-    }
 
     .student-card {
-      margin-top: 15px;
-      padding: 18px;
-      background: white;
-      border-radius: 12px;
-      text-align: left;
-      color: #111827;
+
+      margin-top:
+        15px;
+
+      padding:
+        15px;
+
+      background:
+        white;
+
+      color:
+        #111827;
+
+      border-radius:
+        12px;
+
+      text-align:
+        left;
+
     }
+
 
     .student-card p {
-      margin: 9px 0;
+
+      margin:
+        9px 0;
+
     }
+
 
     .time {
-      font-size: 24px;
-      font-weight: bold;
+
+      font-size:
+        23px;
+
+      font-weight:
+        bold;
+
     }
 
-    .scan-box {
-      margin-top: 15px;
-      padding: 12px;
-      background: white;
-      border-radius: 12px;
+
+    #fileInput {
+
+      display:
+        none;
+
     }
+
 
     .footer {
-      margin-top: 30px;
-      font-size: 13px;
-      color: #6b7280;
+
+      text-align:
+        center;
+
+      margin-top:
+        25px;
+
+      color:
+        #6b7280;
+
+      font-size:
+        13px;
+
     }
 
   </style>
@@ -173,11 +308,18 @@
 
 <body>
 
+
 <div class="container">
 
-  <h1>🎟️ EVENT 2026</h1>
 
-  <h2>QR SCANNER</h2>
+  <h1>
+    🎟️ EVENT 2026
+  </h1>
+
+
+  <h2>
+    QR SCANNER
+  </h2>
 
 
   <!-- ACTION -->
@@ -203,13 +345,15 @@
   </select>
 
 
-  <!-- CAMERA BUTTON -->
+  <!-- START CAMERA -->
 
   <button
     id="startBtn"
     onclick="startScanner()"
   >
+
     📷 START CAMERA
+
   </button>
 
 
@@ -220,22 +364,31 @@
     onclick="stopScanner()"
     disabled
   >
+
     ⛔ STOP CAMERA
+
   </button>
 
 
-  <!-- IMAGE SCAN -->
+  <!-- IMAGE QR -->
 
   <button
-    class="imageButton"
-    onclick="document.getElementById('imageInput').click()"
+    id="imageBtn"
+    onclick="
+      document
+        .getElementById('fileInput')
+        .click()
+    "
   >
+
     🖼️ SCAN QR FROM IMAGE
+
   </button>
+
 
   <input
     type="file"
-    id="imageInput"
+    id="fileInput"
     accept="image/*"
     onchange="scanFromImage(event)"
   >
@@ -245,8 +398,11 @@
 
   <div id="reader"></div>
 
+
   <div id="cameraStatus">
+
     Camera not started
+
   </div>
 
 
@@ -256,8 +412,11 @@
 
 
   <div class="footer">
+
     EVENT 2026 • QR Ticket Verification System
+
   </div>
+
 
 </div>
 
@@ -265,28 +424,17 @@
 <script>
 
 
-/* =====================================================
-   IMPORTANT
-   =====================================================
-
-   PUT YOUR GOOGLE APPS SCRIPT /exec URL HERE.
-
-   Example:
-
-   https://script.google.com/macros/s/XXXXXXXX/exec
-
-   DO NOT put /dev
-
-   ===================================================== */
-
+// =====================================================
+// YOUR APPS SCRIPT WEB APP URL
+// =====================================================
 
 const WEB_APP_URL =
   "https://script.google.com/macros/s/AKfycbxnnB6qqtECATRSR_ySt-drR7RrTbEtxjRGB58SGtAzWJZ9Jhzy1ywTQJRZ73rDvHa2yw/exec";
 
 
-/* =====================================================
-   VARIABLES
-   ===================================================== */
+// =====================================================
+// VARIABLES
+// =====================================================
 
 let scanner = null;
 
@@ -294,10 +442,12 @@ let scanning = false;
 
 let processing = false;
 
+let selectedCameraId = null;
 
-/* =====================================================
-   START CAMERA
-   ===================================================== */
+
+// =====================================================
+// START CAMERA
+// =====================================================
 
 function startScanner() {
 
@@ -306,229 +456,314 @@ function startScanner() {
   }
 
 
-  if (
-    !WEB_APP_URL ||
-    WEB_APP_URL.includes(
-      "PASTE_YOUR_APPS_SCRIPT"
-    )
-  ) {
-
-    showResult(
-      "warning",
-      "⚠️ GOOGLE APPS SCRIPT URL NOT SET<br><br>" +
-      "Please put your Apps Script /exec URL in the code."
-    );
-
-    return;
-  }
-
-
   showResult(
     "info",
-    "📷 STARTING CAMERA...<br><br>" +
-    "Please allow camera permission."
+    "📷 REQUESTING CAMERA ACCESS..."
   );
 
 
-  document.getElementById(
-    "cameraStatus"
-  ).innerText =
-    "Starting camera...";
-
-
-  scanner =
-    new Html5Qrcode("reader");
+  document
+    .getElementById("cameraStatus")
+    .innerText =
+      "Requesting camera permission...";
 
 
   /*
-   * IMPORTANT:
-   *
-   * exact is used here because the
-   * previous version produced:
-   *
-   * 'facingMode' should be string or
-   * object with exact as key.
-   */
+    Get available cameras.
 
-  scanner.start(
+    This avoids the previous
+    facingMode error.
+  */
 
-    {
-      facingMode: {
-        exact: "environment"
-      }
-    },
+  Html5Qrcode
+    .getCameras()
 
-    {
-      fps: 10,
 
-      qrbox: {
-        width: 250,
-        height: 250
-      },
+    .then(function(cameras) {
 
-      aspectRatio: 1.0
 
-    },
+      if (
+        !cameras ||
+        cameras.length === 0
+      ) {
 
-    function(decodedText) {
+        throw new Error(
+          "No camera found."
+        );
 
-      if (processing) {
-        return;
       }
 
-      processing = true;
-
-      processQRCode(decodedText);
-
-    },
-
-    function(errorMessage) {
 
       /*
-       * Continuous QR scan errors are ignored.
-       */
+        Try to select rear camera.
+      */
 
-    }
+      let backCamera =
+        cameras.find(function(camera) {
 
-  )
-  .then(function() {
-
-    scanning = true;
-
-    document.getElementById(
-      "startBtn"
-    ).disabled = true;
+          const label =
+            (
+              camera.label || ""
+            ).toLowerCase();
 
 
-    document.getElementById(
-      "stopBtn"
-    ).disabled = false;
+          return (
+
+            label.includes("back") ||
+
+            label.includes("rear") ||
+
+            label.includes("environment")
+
+          );
+
+        });
 
 
-    document.getElementById(
-      "cameraStatus"
-    ).innerText =
-      "📷 Camera ready — Scan QR";
+      selectedCameraId =
+        backCamera
+          ? backCamera.id
+          : cameras[0].id;
 
 
-    showResult(
-      "info",
-      "📷 CAMERA READY<br><br>" +
-      "Scan the student's QR ticket."
-    );
-
-  })
-
-  .catch(function(error) {
-
-    scanning = false;
-
-    processing = false;
+      console.log(
+        "Available cameras:",
+        cameras
+      );
 
 
-    document.getElementById(
-      "cameraStatus"
-    ).innerText =
-      "Camera could not be started";
+      console.log(
+        "Selected camera:",
+        selectedCameraId
+      );
 
 
-    showResult(
-      "error",
-
-      "❌ CAMERA ERROR<br><br>" +
-
-      "Please check camera permission and try again.<br><br>" +
-
-      String(error)
-    );
-
-  });
-
-}
+      scanner =
+        new Html5Qrcode(
+          "reader"
+        );
 
 
-/* =====================================================
-   STOP CAMERA
-   ===================================================== */
+      return scanner.start(
 
-function stopScanner() {
+        selectedCameraId,
 
-  if (!scanner) {
-    return;
-  }
+        {
 
+          fps: 10,
 
-  if (!scanning) {
-    return;
-  }
+          qrbox: {
 
+            width: 250,
 
-  scanner
-    .stop()
+            height: 250
 
-    .then(function() {
+          }
 
-      scanner.clear();
-
-      scanner = null;
-
-      scanning = false;
-
-      processing = false;
+        },
 
 
-      document.getElementById(
-        "startBtn"
-      ).disabled = false;
+        function(decodedText) {
 
 
-      document.getElementById(
-        "stopBtn"
-      ).disabled = true;
+          if (processing) {
+            return;
+          }
 
 
-      document.getElementById(
-        "cameraStatus"
-      ).innerText =
-        "Camera stopped";
+          processing = true;
 
 
-      showResult(
-        "info",
-        "⏹️ CAMERA STOPPED"
+          processQRCode(
+            decodedText
+          );
+
+
+        },
+
+
+        function(errorMessage) {
+
+          // Ignore continuous QR scan errors
+
+        }
+
       );
 
     })
 
+
+    .then(function() {
+
+
+      scanning = true;
+
+
+      document
+        .getElementById("startBtn")
+        .disabled = true;
+
+
+      document
+        .getElementById("stopBtn")
+        .disabled = false;
+
+
+      document
+        .getElementById("cameraStatus")
+        .innerText =
+          "📷 Camera ready — scan QR ticket";
+
+
+      showResult(
+
+        "info",
+
+        "📷 CAMERA READY<br><br>" +
+
+        "Point the camera at the student's QR ticket."
+
+      );
+
+    })
+
+
     .catch(function(error) {
 
-      console.log(error);
 
-      scanner = null;
+      console.error(
+        "Camera error:",
+        error
+      );
+
 
       scanning = false;
 
       processing = false;
+
+
+      document
+        .getElementById("startBtn")
+        .disabled = false;
+
+
+      document
+        .getElementById("stopBtn")
+        .disabled = true;
+
+
+      document
+        .getElementById("cameraStatus")
+        .innerText =
+          "Camera could not be started";
+
+
+      showResult(
+
+        "error",
+
+        "❌ CAMERA ERROR<br><br>" +
+
+        escapeHtml(
+          error.message || error
+        )
+
+      );
 
     });
 
 }
 
 
-/* =====================================================
-   PROCESS QR CODE
-   ===================================================== */
+// =====================================================
+// STOP CAMERA
+// =====================================================
+
+function stopScanner() {
+
+
+  if (!scanner) {
+    return;
+  }
+
+
+  scanner.stop()
+
+
+    .then(function() {
+
+
+      scanner.clear();
+
+
+      scanner = null;
+
+
+      scanning = false;
+
+      processing = false;
+
+
+      document
+        .getElementById("startBtn")
+        .disabled = false;
+
+
+      document
+        .getElementById("stopBtn")
+        .disabled = true;
+
+
+      document
+        .getElementById("cameraStatus")
+        .innerText =
+          "Camera stopped";
+
+
+    })
+
+
+    .catch(function(error) {
+
+
+      console.error(
+        "Stop camera error:",
+        error
+      );
+
+
+      scanning = false;
+
+
+      document
+        .getElementById("startBtn")
+        .disabled = false;
+
+
+      document
+        .getElementById("stopBtn")
+        .disabled = true;
+
+    });
+
+}
+
+
+// =====================================================
+// PROCESS QR
+// =====================================================
 
 function processQRCode(qrText) {
 
+
   const action =
-    document.getElementById(
-      "action"
-    ).value;
+    document
+      .getElementById("action")
+      .value;
 
 
   const token =
-    String(qrText).trim();
+    qrText.trim();
 
 
   if (!token) {
@@ -552,40 +787,38 @@ function processQRCode(qrText) {
 
 
   /*
-   * Stop camera after QR detected.
-   */
+    Stop camera once QR is detected.
+  */
 
   if (
     scanner &&
     scanning
   ) {
 
-    scanner
-      .stop()
+
+    scanner.stop()
+
 
       .then(function() {
 
+
         scanner.clear();
 
+
         scanner = null;
+
 
         scanning = false;
 
 
-        document.getElementById(
-          "startBtn"
-        ).disabled = false;
+        document
+          .getElementById("startBtn")
+          .disabled = false;
 
 
-        document.getElementById(
-          "stopBtn"
-        ).disabled = true;
-
-
-        document.getElementById(
-          "cameraStatus"
-        ).innerText =
-          "QR detected";
+        document
+          .getElementById("stopBtn")
+          .disabled = true;
 
 
         sendToServer(
@@ -595,7 +828,9 @@ function processQRCode(qrText) {
 
       })
 
+
       .catch(function() {
+
 
         sendToServer(
           token,
@@ -604,9 +839,9 @@ function processQRCode(qrText) {
 
       });
 
-  }
 
-  else {
+  } else {
+
 
     sendToServer(
       token,
@@ -618,9 +853,9 @@ function processQRCode(qrText) {
 }
 
 
-/* =====================================================
-   SEND DATA TO GOOGLE APPS SCRIPT
-   ===================================================== */
+// =====================================================
+// SEND TO APPS SCRIPT
+// =====================================================
 
 function sendToServer(
   token,
@@ -639,11 +874,11 @@ function sendToServer(
 
 
   /*
-   * JSONP callback
-   *
-   * This works from GitHub Pages
-   * without requiring google.script.run.
-   */
+    JSONP request.
+
+    This allows GitHub Pages to communicate
+    with Apps Script without browser CORS problems.
+  */
 
 
   const callbackName =
@@ -651,8 +886,40 @@ function sendToServer(
     Date.now();
 
 
+  const script =
+    document.createElement("script");
+
+
+  const url =
+    WEB_APP_URL +
+
+    "?action=processScan" +
+
+    "&token=" +
+    encodeURIComponent(token) +
+
+    "&scanAction=" +
+    encodeURIComponent(action) +
+
+    "&scannerId=" +
+    encodeURIComponent(scannerId) +
+
+    "&callback=" +
+    callbackName;
+
+
+  let finished = false;
+
+
   window[callbackName] =
     function(response) {
+
+
+      finished = true;
+
+
+      processing = false;
+
 
       try {
 
@@ -665,142 +932,129 @@ function sendToServer(
 
       finally {
 
-        delete window[
-          callbackName
-        ];
+        delete window[callbackName];
+
+        script.remove();
 
       }
 
     };
 
 
-  const script =
-    document.createElement(
-      "script"
-    );
-
-
-  const url =
-    WEB_APP_URL +
-
-    "?api=scan" +
-
-    "&token=" +
-    encodeURIComponent(token) +
-
-    "&action=" +
-    encodeURIComponent(action) +
-
-    "&scannerId=" +
-    encodeURIComponent(scannerId) +
-
-    "&callback=" +
-    encodeURIComponent(callbackName) +
-
-    "&t=" +
-    Date.now();
-
-
-  script.src = url;
-
-
   script.onerror =
     function() {
+
+
+      if (finished) {
+        return;
+      }
+
 
       processing = false;
 
 
-      delete window[
-        callbackName
-      ];
+      delete window[callbackName];
+
+      script.remove();
 
 
       showResult(
 
         "error",
 
-        "❌ SERVER CONNECTION ERROR<br><br>" +
+        "❌ CONNECTION ERROR<br><br>" +
 
-        "Unable to contact Google Apps Script.<br><br>" +
+        "Unable to connect to Google Apps Script."
 
-        "Check your Apps Script deployment."
       );
 
     };
 
 
-  document.body.appendChild(
-    script
-  );
+  script.src = url;
+
+
+  document
+    .body
+    .appendChild(script);
 
 
   /*
-   * Timeout protection
-   */
+    Safety timeout.
+  */
 
   setTimeout(function() {
 
-    if (
-      window[callbackName]
-    ) {
 
-      processing = false;
-
-      delete window[
-        callbackName
-      ];
-
-      showResult(
-
-        "error",
-
-        "❌ SERVER TIMEOUT<br><br>" +
-
-        "Google Apps Script did not respond."
-      );
-
+    if (finished) {
+      return;
     }
+
+
+    finished = true;
+
+
+    processing = false;
+
+
+    delete window[callbackName];
+
+
+    script.remove();
+
+
+    showResult(
+
+      "error",
+
+      "❌ SERVER TIMEOUT<br><br>" +
+
+      "Google Apps Script did not respond."
+
+    );
+
 
   }, 15000);
 
 }
 
 
-/* =====================================================
-   HANDLE SERVER RESPONSE
-   ===================================================== */
+// =====================================================
+// HANDLE SERVER RESPONSE
+// =====================================================
 
 function handleServerResponse(
   response,
   action
 ) {
 
-  processing = false;
-
 
   if (!response) {
 
     showResult(
       "error",
-      "❌ NO RESPONSE FROM SERVER"
+      "❌ NO SERVER RESPONSE"
     );
 
     return;
+
   }
 
 
-  /* ---------------------------------------------
-     FAILED SCAN
-     --------------------------------------------- */
+  // ---------------------------------------------
+  // FAILED SCAN
+  // ---------------------------------------------
 
   if (!response.success) {
+
 
     showResult(
 
       "error",
 
       "❌ " +
-      (
+
+      escapeHtml(
         response.message ||
         "SCAN FAILED"
       ) +
@@ -808,117 +1062,154 @@ function handleServerResponse(
       "<div class='student-card'>" +
 
       "<p><b>🎟️ Ticket ID:</b> " +
-      (
-        response.ticketId ||
-        "-"
+
+      escapeHtml(
+        response.ticketId || "-"
       ) +
+
       "</p>" +
+
 
       "<p><b>🆔 Reg No:</b> " +
-      (
-        response.regNo ||
-        "-"
+
+      escapeHtml(
+        response.regNo || "-"
       ) +
+
       "</p>" +
+
 
       "<p><b>👨‍🎓 Name:</b> " +
-      (
-        response.name ||
-        "-"
+
+      escapeHtml(
+        response.name || "-"
       ) +
+
       "</p>" +
 
+
       "<p><b>📌 Action:</b> " +
-      (
-        response.action ||
+
+      escapeHtml(
         action
       ) +
+
       "</p>" +
+
 
       "</div>"
 
     );
 
+
     return;
+
   }
 
 
-  /* ---------------------------------------------
-     SUCCESS
-     --------------------------------------------- */
+  // ---------------------------------------------
+  // SUCCESS
+  // ---------------------------------------------
 
   showResult(
 
     "success",
 
     "✅ " +
-    response.message +
+
+    escapeHtml(
+      response.message
+    ) +
+
 
     "<div class='student-card'>" +
 
+
     "<p><b>🎟️ Ticket ID:</b> " +
-    response.ticketId +
+
+    escapeHtml(
+      response.ticketId
+    ) +
+
     "</p>" +
+
 
     "<p><b>🆔 Reg No:</b> " +
-    response.regNo +
+
+    escapeHtml(
+      response.regNo
+    ) +
+
     "</p>" +
+
 
     "<p><b>👨‍🎓 Name:</b> " +
-    response.name +
+
+    escapeHtml(
+      response.name
+    ) +
+
     "</p>" +
+
 
     "<p><b>🏫 Department:</b> " +
-    response.department +
+
+    escapeHtml(
+      response.department
+    ) +
+
     "</p>" +
+
 
     "<p><b>📚 Year:</b> " +
-    response.year +
+
+    escapeHtml(
+      response.year
+    ) +
+
     "</p>" +
+
 
     "<p><b>📌 Action:</b> " +
-    response.action +
+
+    escapeHtml(
+      response.action
+    ) +
+
     "</p>" +
+
 
     "<p><b>📅 Date:</b> " +
-    response.date +
+
+    escapeHtml(
+      response.date
+    ) +
+
     "</p>" +
 
+
     "<p class='time'>🕐 " +
-    response.time +
+
+    escapeHtml(
+      response.time
+    ) +
+
     "</p>" +
+
 
     "</div>"
 
   );
 
-
-  /*
-   * Automatically prepare for
-   * next student after 2 seconds.
-   */
-
-  setTimeout(function() {
-
-    if (!scanning) {
-
-      showResult(
-        "info",
-        "✅ READY FOR NEXT STUDENT"
-      );
-
-    }
-
-  }, 2000);
-
 }
 
 
-/* =====================================================
-   SCAN QR FROM IMAGE
-   ===================================================== */
+// =====================================================
+// SCAN QR FROM IMAGE
+// =====================================================
 
 function scanFromImage(event) {
+
 
   const file =
     event.target.files[0];
@@ -929,31 +1220,9 @@ function scanFromImage(event) {
   }
 
 
-  if (
-    !WEB_APP_URL ||
-    WEB_APP_URL.includes(
-      "PASTE_YOUR_APPS_SCRIPT"
-    )
-  ) {
-
-    showResult(
-      "warning",
-      "⚠️ GOOGLE APPS SCRIPT URL NOT SET"
-    );
-
-    return;
-  }
-
-
-  const action =
-    document.getElementById(
-      "action"
-    ).value;
-
-
   showResult(
     "info",
-    "🔍 READING QR FROM IMAGE..."
+    "🖼️ READING QR FROM IMAGE..."
   );
 
 
@@ -969,17 +1238,14 @@ function scanFromImage(event) {
       true
     )
 
+
     .then(function(decodedText) {
 
-      showResult(
-        "info",
-        "⏳ QR FOUND<br>VERIFYING TICKET..."
-      );
+
+      imageScanner.clear();
 
 
-      imageScanner
-        .clear()
-        .catch(function() {});
+      processing = true;
 
 
       processQRCode(
@@ -988,45 +1254,53 @@ function scanFromImage(event) {
 
     })
 
+
     .catch(function(error) {
+
+
+      console.error(
+        "Image QR error:",
+        error
+      );
+
+
+      imageScanner.clear();
+
+
+      processing = false;
+
 
       showResult(
 
         "error",
 
-        "❌ QR NOT FOUND<br><br>" +
+        "❌ QR CODE NOT FOUND<br><br>" +
 
-        "Please select a clear QR-code image."
+        "Please select a clear QR image."
+
       );
-
-      console.log(error);
 
     });
 
-
-  /*
-   * Reset file input so the
-   * same image can be selected again.
-   */
 
   event.target.value = "";
 
 }
 
 
-/* =====================================================
-   DISPLAY RESULT
-   ===================================================== */
+// =====================================================
+// SHOW RESULT
+// =====================================================
 
 function showResult(
   type,
   message
 ) {
 
+
   const result =
-    document.getElementById(
-      "result"
-    );
+    document
+      .getElementById("result");
 
 
   result.className =
@@ -1042,6 +1316,52 @@ function showResult(
 
 }
 
+
+// =====================================================
+// HTML ESCAPE
+// =====================================================
+
+function escapeHtml(value) {
+
+
+  if (
+    value === undefined ||
+    value === null
+  ) {
+
+    return "";
+
+  }
+
+
+  return String(value)
+
+    .replace(
+      /&/g,
+      "&amp;"
+    )
+
+    .replace(
+      /</g,
+      "&lt;"
+    )
+
+    .replace(
+      />/g,
+      "&gt;"
+    )
+
+    .replace(
+      /"/g,
+      "&quot;"
+    )
+
+    .replace(
+      /'/g,
+      "&#039;"
+    );
+
+}
 
 </script>
 
