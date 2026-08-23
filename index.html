@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>EVENT 2026 Scanner</title>
+
+  <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 550px;
+      margin: auto;
+    }
+
+    h1 {
+      margin-bottom: 5px;
+      font-size: 32px;
+    }
+
+    h2 {
+      margin-top: 5px;
+      color: #555;
+    }
+
+    select {
+      width: 100%;
+      padding: 15px;
+      margin: 20px 0;
+      font-size: 18px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      background: white;
+    }
+
+    #reader {
+      width: 100%;
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+    }
+
+    #result {
+      margin-top: 20px;
+      padding: 22px;
+      border-radius: 15px;
+      font-size: 20px;
+      font-weight: bold;
+      background: #e3f2fd;
+    }
+
+    .success {
+      background: #d4edda !important;
+      color: #155724;
+    }
+
+    .error {
+      background: #f8d7da !important;
+      color: #721c24;
+    }
+
+    .loading {
+      background: #fff3cd !important;
+      color: #856404;
+    }
+
+    .info {
+      background: #e3f2fd !important;
+      color: #0c5460;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>🎟️ EVENT 2026</h1>
+
+  <h2>QR SCANNER</h2>
+
+  <select id="action">
+    <option value="ENTRY">🚪 MAIN GATE - ENTRY</option>
+    <option value="LUNCH">🍱 LUNCH</option>
+    <option value="EXIT">🚪 EXIT GATE</option>
+  </select>
+
+  <div id="reader"></div>
+
+  <div id="result" class="info">
+    📷 Point the camera at the QR code
+  </div>
+
+</div>
+
+<script>
+
+  // =====================================================
+  // IMPORTANT:
+  // REPLACE THE URL BELOW WITH YOUR APPS SCRIPT /exec URL
+  // =====================================================
+
+  const API_URL =
+    "https://script.google.com/macros/s/AKfycbzOIEtvcWKPHEgDGkPIleYh8dKoYz16ZRY4cCX10fMNOd_jUMk2erP_JFPrzyXOjP_Lhg/exec";
+
+
+  let processing = false;
+
+
+  // =====================================================
+  // DISPLAY RESULT
+  // =====================================================
+
+  function showResult(response) {
+
+    const result =
+      document.getElementById("result");
+
+    if (response.success) {
+
+      result.className = "success";
+
+      result.innerHTML =
+        "✅ " + response.message +
+        "<br><br>" +
+        "👤 " + response.name +
+        "<br>" +
+        "🎓 " + response.regNo +
+        "<br>" +
+        "🏫 " + response.department +
+        "<br><br>" +
+        "🕒 " + response.time;
+
+    } else {
+
+      result.className = "error";
+
+      result.innerHTML =
+        "❌ " + response.message +
+        (response.name
+          ? "<br><br>👤 " + response.name +
+            "<br>🎓 " + response.regNo
+          : "");
+    }
+
+    setTimeout(function() {
+
+      processing = false;
+
+      result.className = "info";
+
+      result.innerHTML =
+        "📷 Ready for next student";
+
+    }, 3000);
+  }
+
+
+  // =====================================================
+  // SEND QR DATA TO APPS SCRIPT
+  // =====================================================
+
+  function processTicket(ticketId) {
+
+    if (processing) {
+      return;
+    }
+
+    processing = true;
+
+    const action =
+      document.getElementById("action").value;
+
+    const result =
+      document.getElementById("result");
+
+    result.className = "loading";
+
+    result.innerHTML =
+      "⏳ Checking ticket...";
+
+
+    const callbackName =
+      "ticketCallback_" + Date.now();
+
+
+    window[callbackName] =
+      function(response) {
+
+        showResult(response);
+
+        delete window[callbackName];
+      };
+
+
+    const url =
+      API_URL +
+      "?api=1" +
+      "&ticketId=" +
+      encodeURIComponent(ticketId) +
+      "&action=" +
+      encodeURIComponent(action) +
+      "&scanner=" +
+      encodeURIComponent("EVENT SCANNER") +
+      "&callback=" +
+      callbackName;
+
+
+    const script =
+      document.createElement("script");
+
+    script.src = url;
+
+
+    script.onerror =
+      function() {
+
+        result.className = "error";
+
+        result.innerHTML =
+          "❌ CONNECTION ERROR<br><br>" +
+          "Could not contact server.";
+
+        delete window[callbackName];
+
+        setTimeout(function() {
+
+          processing = false;
+
+          result.className = "info";
+
+          result.innerHTML =
+            "📷 Ready for next student";
+
+        }, 3000);
+      };
+
+
+    document.body.appendChild(script);
+  }
+
+
+  // =====================================================
+  // QR SCAN SUCCESS
+  // =====================================================
+
+  function onScanSuccess(decodedText) {
+
+    processTicket(decodedText.trim());
+
+  }
+
+
+  // =====================================================
+  // QR SCAN FAILURE
+  // =====================================================
+
+  function onScanFailure(error) {
+
+    // Normal scanning errors are ignored.
+
+  }
+
+
+  // =====================================================
+  // START CAMERA
+  // =====================================================
+
+  const scanner =
+    new Html5Qrcode("reader");
+
+
+  scanner.start(
+
+    {
+      facingMode: "environment"
+    },
+
+    {
+      fps: 10,
+
+      qrbox: {
+        width: 250,
+        height: 250
+      }
+    },
+
+    onScanSuccess,
+
+    onScanFailure
+
+  ).catch(function(error) {
+
+    document.getElementById("result").className =
+      "error";
+
+    document.getElementById("result").innerHTML =
+      "❌ CAMERA ERROR<br><br>" +
+      error;
+
+  });
+
+</script>
+
+</body>
+</html>
