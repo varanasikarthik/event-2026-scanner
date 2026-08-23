@@ -1,887 +1,168 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EVENT 2026 Camera Test</title>
 
-  <title>EVENT 2026 - QR Scanner</title>
-
-  <!-- QR SCANNER LIBRARY -->
-  <script src="https://unpkg.com/html5-qrcode"
-          type="text/javascript"></script>
+  <script src="https://unpkg.com/html5-qrcode"></script>
 
   <style>
-
-    * {
-      box-sizing: border-box;
-    }
-
     body {
-      margin: 0;
+      font-family: Arial;
+      text-align: center;
       padding: 20px;
-      font-family: Arial, sans-serif;
-      background: #f4f6f8;
-      color: #111827;
     }
 
-    .container {
-      max-width: 700px;
-      margin: auto;
-    }
-
-    h1 {
-      text-align: center;
-      margin: 10px 0 5px;
-      font-size: 32px;
-    }
-
-    h2 {
-      text-align: center;
-      margin: 0 0 25px;
-      font-size: 24px;
-    }
-
-    select,
     button {
       width: 100%;
-      padding: 16px;
-      margin: 8px 0;
-      border-radius: 12px;
-      font-size: 17px;
-    }
-
-    select {
-      background: white;
-      border: 1px solid #ccc;
-    }
-
-    button {
-      border: none;
+      padding: 18px;
+      margin: 10px 0;
+      font-size: 18px;
       font-weight: bold;
-      cursor: pointer;
-      color: white;
-    }
-
-    #startBtn {
-      background: #111827;
-    }
-
-    #stopBtn {
-      background: #999;
-    }
-
-    #imageBtn {
-      background: #374151;
-    }
-
-    button:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
     }
 
     #reader {
       width: 100%;
       max-width: 500px;
       margin: 20px auto;
-      background: #000;
-      border-radius: 15px;
-      overflow: hidden;
-      min-height: 50px;
     }
 
     #status {
-      text-align: center;
-      margin: 15px 0;
-      color: #64748b;
-      font-size: 16px;
-    }
-
-    #result {
-      display: none;
-      margin-top: 20px;
-      padding: 20px;
-      border-radius: 15px;
-      font-size: 17px;
-    }
-
-    .success {
-      background: #d1fae5;
-      color: #065f46;
-    }
-
-    .error {
-      background: #fee2e2;
-      color: #991b1b;
-    }
-
-    .info {
-      background: #dbeafe;
-      color: #1e40af;
-    }
-
-    .warning {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
-    .student-card {
-      background: white;
-      color: #111827;
-      margin-top: 15px;
       padding: 15px;
-      border-radius: 12px;
-      text-align: left;
+      font-size: 18px;
     }
-
-    .student-card p {
-      margin: 9px 0;
-    }
-
-    .big-time {
-      font-size: 24px;
-      font-weight: bold;
-    }
-
-    #imageInput {
-      display: none;
-    }
-
-    .instructions {
-      margin-top: 15px;
-      padding: 15px;
-      background: #fff7ed;
-      color: #9a3412;
-      border-radius: 12px;
-      text-align: center;
-    }
-
   </style>
 </head>
 
 <body>
 
-<div class="container">
+<h1>🎟️ EVENT 2026</h1>
+<h2>Camera Test</h2>
 
-  <h1>🎟️ EVENT 2026</h1>
-  <h2>QR SCANNER</h2>
+<button onclick="startCamera()">
+  📷 START CAMERA
+</button>
 
-  <!-- ACTION -->
-  <select id="action">
-    <option value="ENTRY">🚪 MAIN GATE - ENTRY</option>
-    <option value="LUNCH">🍛 LUNCH</option>
-    <option value="DINNER">🍽️ DINNER</option>
-    <option value="EXIT">🚪 MAIN GATE - CHECKOUT</option>
-  </select>
+<button onclick="stopCamera()">
+  ⛔ STOP CAMERA
+</button>
 
-  <!-- CAMERA BUTTONS -->
-  <button id="startBtn">
-    📷 START CAMERA
-  </button>
-
-  <button id="stopBtn" disabled>
-    ⛔ STOP CAMERA
-  </button>
-
-  <!-- IMAGE QR -->
-  <button id="imageBtn">
-    🖼️ SCAN QR FROM IMAGE
-  </button>
-
-  <input
-    type="file"
-    id="imageInput"
-    accept="image/*"
-  >
-
-  <!-- QR CAMERA -->
-  <div id="reader"></div>
-
-  <div id="status">
-    Camera not started
-  </div>
-
-  <!-- RESULT -->
-  <div id="result"></div>
-
-  <div class="instructions">
-    📌 Select the action first, then scan the student's QR ticket.
-  </div>
-
+<div id="status">
+  Camera not started
 </div>
 
+<div id="reader"></div>
 
 <script>
 
-/* =========================================================
-   GOOGLE APPS SCRIPT WEB APP URL
-   ========================================================= */
-
-const WEB_APP_URL =
-"https://script.google.com/macros/s/AKfycbxnnB6qqtECATRSR_ySt-drR7RrTbEtxjRGB58SGtAzWJZ9Jhzy1ywTQJRZ73rDvHa2yw/exec";
-
-
-/* =========================================================
-   GLOBAL VARIABLES
-   ========================================================= */
-
-let qrScanner = null;
-let cameraRunning = false;
-let processing = false;
-
-
-/* =========================================================
-   ELEMENTS
-   ========================================================= */
-
-const startBtn =
-  document.getElementById("startBtn");
-
-const stopBtn =
-  document.getElementById("stopBtn");
-
-const imageBtn =
-  document.getElementById("imageBtn");
-
-const imageInput =
-  document.getElementById("imageInput");
-
-const actionSelect =
-  document.getElementById("action");
-
-const reader =
-  document.getElementById("reader");
-
-const status =
-  document.getElementById("status");
-
-const result =
-  document.getElementById("result");
-
-
-/* =========================================================
-   START CAMERA
-   ========================================================= */
-
-startBtn.addEventListener("click", startCamera);
-
+let scanner = null;
 
 async function startCamera() {
 
-  if (cameraRunning) {
-    return;
-  }
+  const status =
+    document.getElementById("status");
 
-  processing = false;
-
-  showResult(
-    "info",
-    "📷 Starting camera...<br>Please allow camera permission."
-  );
-
-  status.innerText = "Starting camera...";
+  status.innerText =
+    "⏳ Requesting camera permission...";
 
   try {
 
-    /*
-      IMPORTANT:
+    scanner =
+      new Html5Qrcode("reader");
 
-      Camera configuration MUST be the first argument.
+    const cameras =
+      await Html5Qrcode.getCameras();
 
-      Do NOT put facingMode inside the QR config.
-    */
+    console.log("Cameras:", cameras);
 
-    qrScanner = new Html5Qrcode("reader");
+    if (!cameras || cameras.length === 0) {
 
-    await qrScanner.start(
+      status.innerText =
+        "❌ No camera found";
 
-      {
-        facingMode: {
-          exact: "environment"
-        }
-      },
+      return;
+    }
+
+    let cameraId =
+      cameras[0].id;
+
+    if (cameras.length > 1) {
+      cameraId =
+        cameras[cameras.length - 1].id;
+    }
+
+    await scanner.start(
+
+      cameraId,
 
       {
         fps: 10,
 
-        qrbox: function(viewfinderWidth, viewfinderHeight) {
+        qrbox: {
+          width: 250,
+          height: 250
+        }
+      },
 
-          const size =
-            Math.min(
-              viewfinderWidth,
-              viewfinderHeight
-            ) * 0.70;
+      function(decodedText) {
 
-          return {
-            width: Math.floor(size),
-            height: Math.floor(size)
-          };
-
-        },
-
-        aspectRatio: 1.0
+        status.innerText =
+          "✅ QR DETECTED: " +
+          decodedText;
 
       },
 
-      onQRCodeSuccess,
+      function(errorMessage) {
 
-      onQRCodeError
+        // Ignore scan errors
+
+      }
 
     );
-
-    cameraRunning = true;
-
-    startBtn.disabled = true;
-    stopBtn.disabled = false;
 
     status.innerText =
-      "📷 Camera ready - Scan QR code";
-
-    showResult(
-      "info",
-      "📷 CAMERA READY<br>Point the camera at the student's QR code."
-    );
+      "✅ CAMERA IS WORKING — SHOW QR";
 
   }
 
   catch (error) {
 
-    console.error("Camera error:", error);
+    console.error(error);
 
-    /*
-      If exact rear camera fails,
-      try normal environment camera.
-    */
-
-    try {
-
-      if (qrScanner) {
-
-        try {
-          await qrScanner.clear();
-        } catch (e) {}
-
-      }
-
-      qrScanner =
-        new Html5Qrcode("reader");
-
-      await qrScanner.start(
-
-        {
-          facingMode: "environment"
-        },
-
-        {
-          fps: 10,
-
-          qrbox: {
-            width: 250,
-            height: 250
-          }
-
-        },
-
-        onQRCodeSuccess,
-
-        onQRCodeError
-
-      );
-
-      cameraRunning = true;
-
-      startBtn.disabled = true;
-      stopBtn.disabled = false;
-
-      status.innerText =
-        "📷 Camera ready - Scan QR code";
-
-      showResult(
-        "info",
-        "📷 CAMERA READY<br>Point the camera at the student's QR code."
-      );
-
-    }
-
-    catch (secondError) {
-
-      console.error(
-        "Second camera attempt failed:",
-        secondError
-      );
-
-      cameraRunning = false;
-
-      startBtn.disabled = false;
-      stopBtn.disabled = true;
-
-      status.innerText =
-        "Camera could not be started";
-
-      showResult(
-        "error",
-        "❌ CAMERA ERROR<br><br>" +
-        "Camera could not be started.<br><br>" +
-        "Please check browser camera permission and try again."
-      );
-
-    }
+    status.innerText =
+      "❌ CAMERA ERROR: " +
+      error.message;
 
   }
 
 }
 
-
-/* =========================================================
-   QR SUCCESS
-   ========================================================= */
-
-function onQRCodeSuccess(decodedText) {
-
-  if (processing) {
-    return;
-  }
-
-  if (!decodedText) {
-    return;
-  }
-
-  processing = true;
-
-  console.log(
-    "QR detected:",
-    decodedText
-  );
-
-  processQRCode(decodedText);
-
-}
-
-
-/* =========================================================
-   QR CONTINUOUS ERROR
-   ========================================================= */
-
-function onQRCodeError(errorMessage) {
-
-  // Ignore continuous QR scanning errors.
-
-}
-
-
-/* =========================================================
-   STOP CAMERA
-   ========================================================= */
 
 async function stopCamera() {
 
-  if (!qrScanner) {
+  if (!scanner) {
     return;
   }
 
   try {
 
-    if (cameraRunning) {
+    await scanner.stop();
 
-      await qrScanner.stop();
-
-    }
-
-    try {
-      await qrScanner.clear();
-    } catch (e) {}
+    await scanner.clear();
 
   }
 
   catch (error) {
 
-    console.error(
-      "Stop camera error:",
-      error
-    );
+    console.log(error);
 
   }
 
-  finally {
-
-    cameraRunning = false;
-
-    startBtn.disabled = false;
-    stopBtn.disabled = true;
-
-    status.innerText =
-      "Camera stopped";
-
-  }
-
-}
-
-
-stopBtn.addEventListener(
-  "click",
-  stopCamera
-);
-
-
-/* =========================================================
-   PROCESS QR
-   ========================================================= */
-
-async function processQRCode(qrText) {
-
-  const action =
-    actionSelect.value;
-
-  const token =
-    String(qrText).trim();
-
-  if (!token) {
-
-    processing = false;
-
-    showResult(
-      "error",
-      "❌ INVALID QR CODE"
-    );
-
-    return;
-  }
-
-  showResult(
-    "info",
-    "⏳ VERIFYING TICKET..."
-  );
-
-  await stopCamera();
-
-  sendToServer(
-    token,
-    action
-  );
-
-}
-
-
-/* =========================================================
-   SEND TO GOOGLE APPS SCRIPT
-   ========================================================= */
-
-async function sendToServer(
-  token,
-  action
-) {
-
-  const scannerId =
-    "GITHUB-SCANNER-01";
-
-  try {
-
-    /*
-      GET request is intentionally used.
-
-      This avoids CORS preflight problems
-      when communicating with Google Apps Script.
-    */
-
-    const params =
-      new URLSearchParams();
-
-    params.append(
-      "action",
-      "processScan"
-    );
-
-    params.append(
-      "token",
-      token
-    );
-
-    params.append(
-      "scanAction",
-      action
-    );
-
-    params.append(
-      "scannerId",
-      scannerId
-    );
-
-    const requestUrl =
-      WEB_APP_URL +
-      "?" +
-      params.toString();
-
-    console.log(
-      "Sending scan to:",
-      requestUrl
-    );
-
-    const response =
-      await fetch(
-        requestUrl,
-        {
-          method: "GET",
-          cache: "no-store"
-        }
-      );
-
-    if (!response.ok) {
-
-      throw new Error(
-        "HTTP " + response.status
-      );
-
-    }
-
-    const data =
-      await response.json();
-
-    console.log(
-      "Server response:",
-      data
-    );
-
-    processing = false;
-
-    displayServerResponse(
-      data,
-      action
-    );
-
-  }
-
-  catch (error) {
-
-    console.error(
-      "Server error:",
-      error
-    );
-
-    processing = false;
-
-    showResult(
-      "error",
-      "❌ CONNECTION ERROR<br><br>" +
-      "Could not contact the event server.<br><br>" +
-      error.message
-    );
-
-  }
-
-}
-
-
-/* =========================================================
-   DISPLAY SERVER RESPONSE
-   ========================================================= */
-
-function displayServerResponse(
-  response,
-  action
-) {
-
-  if (!response) {
-
-    showResult(
-      "error",
-      "❌ NO RESPONSE FROM SERVER"
-    );
-
-    return;
-  }
-
-
-  /* INVALID / ERROR */
-
-  if (!response.success) {
-
-    showResult(
-
-      "error",
-
-      "❌ " +
-      (response.message ||
-       "SCAN NOT ALLOWED") +
-
-      "<div class='student-card'>" +
-
-      "<p><b>🎟️ Ticket ID:</b> " +
-      (response.ticketId || "-") +
-      "</p>" +
-
-      "<p><b>🆔 Reg No:</b> " +
-      (response.regNo || "-") +
-      "</p>" +
-
-      "<p><b>👨‍🎓 Name:</b> " +
-      (response.name || "-") +
-      "</p>" +
-
-      "<p><b>📌 Action:</b> " +
-      action +
-      "</p>" +
-
-      "</div>"
-
-    );
-
-    return;
-  }
-
-
-  /* SUCCESS */
-
-  showResult(
-
-    "success",
-
-    "✅ " +
-    (response.message ||
-     "SCAN SUCCESSFUL") +
-
-    "<div class='student-card'>" +
-
-    "<p><b>🎟️ Ticket ID:</b> " +
-    (response.ticketId || "-") +
-    "</p>" +
-
-    "<p><b>🆔 Reg No:</b> " +
-    (response.regNo || "-") +
-    "</p>" +
-
-    "<p><b>👨‍🎓 Name:</b> " +
-    (response.name || "-") +
-    "</p>" +
-
-    "<p><b>🏫 Department:</b> " +
-    (response.department || "-") +
-    "</p>" +
-
-    "<p><b>📚 Year:</b> " +
-    (response.year || "-") +
-    "</p>" +
-
-    "<p><b>📌 Action:</b> " +
-    (response.action || action) +
-    "</p>" +
-
-    "<p><b>📅 Date:</b> " +
-    (response.date || "-") +
-    "</p>" +
-
-    "<p class='big-time'>🕐 " +
-    (response.time || "-") +
-    "</p>" +
-
-    "</div>"
-
-  );
-
-}
-
-
-/* =========================================================
-   SCAN QR FROM IMAGE
-   ========================================================= */
-
-imageBtn.addEventListener(
-  "click",
-  function() {
-
-    imageInput.click();
-
-  }
-);
-
-
-imageInput.addEventListener(
-  "change",
-  async function(event) {
-
-    const file =
-      event.target.files[0];
-
-    if (!file) {
-      return;
-    }
-
-    processing = true;
-
-    showResult(
-      "info",
-      "🔍 READING QR FROM IMAGE..."
-    );
-
-    try {
-
-      const imageScanner =
-        new Html5Qrcode(
-          "reader"
-        );
-
-      const decodedText =
-        await imageScanner.scanFile(
-          file,
-          true
-        );
-
-      try {
-        await imageScanner.clear();
-      } catch (e) {}
-
-      processing = false;
-
-      if (decodedText) {
-
-        processQRCode(
-          decodedText
-        );
-
-      }
-
-    }
-
-    catch (error) {
-
-      console.error(
-        "Image QR error:",
-        error
-      );
-
-      processing = false;
-
-      showResult(
-        "error",
-        "❌ QR NOT FOUND<br><br>" +
-        "Please select a clear QR-code image."
-      );
-
-    }
-
-    imageInput.value = "";
-
-  }
-);
-
-
-/* =========================================================
-   DISPLAY RESULT
-   ========================================================= */
-
-function showResult(
-  type,
-  message
-) {
-
-  result.className =
-    type;
-
-  result.innerHTML =
-    message;
-
-  result.style.display =
-    "block";
+  scanner = null;
+
+  document.getElementById("status")
+    .innerText =
+    "Camera stopped";
 
 }
 
