@@ -60,7 +60,8 @@ button {
 
 select {
   background: white;
-  border: 1px solid #ccc;
+  color: #111827;
+  border: 1px solid #d1d5db;
 }
 
 button {
@@ -68,10 +69,12 @@ button {
   background: #111827;
   color: white;
   font-weight: bold;
+  cursor: pointer;
 }
 
 button:disabled {
   background: #aaa;
+  cursor: not-allowed;
 }
 
 .secondary {
@@ -261,7 +264,7 @@ Camera not started
 
 
 /* =========================================================
-   APPS SCRIPT WEB APP
+   GOOGLE APPS SCRIPT WEB APP
    ========================================================= */
 
 const WEB_APP_URL =
@@ -298,20 +301,24 @@ async function startCamera() {
 
   try {
 
+    /*
+     * Check camera support.
+     */
+
     if (
       !navigator.mediaDevices ||
       !navigator.mediaDevices.getUserMedia
     ) {
 
       throw new Error(
-        "Camera API is not supported."
+        "Camera API is not supported by this browser."
       );
 
     }
 
 
     /*
-     * Ask for camera permission.
+     * Ask browser for camera permission.
      */
 
     const stream =
@@ -344,7 +351,9 @@ async function startCamera() {
     if (scanner) {
 
       try {
+
         await scanner.clear();
+
       } catch (e) {}
 
       scanner = null;
@@ -361,15 +370,12 @@ async function startCamera() {
     /*
      * IMPORTANT:
      *
-     * Use STRING "environment".
-     *
-     * This fixes:
-     *
-     * 'facingMode' should be string or object
+     * Correct html5-qrcode camera format.
      */
 
-    const cameraConfig =
-      "environment";
+    const cameraConfig = {
+      facingMode: "environment"
+    };
 
 
     const qrConfig = {
@@ -377,10 +383,7 @@ async function startCamera() {
       fps: 10,
 
       qrbox:
-        function(
-          width,
-          height
-        ) {
+        function(width, height) {
 
           let size =
             Math.min(
@@ -423,7 +426,7 @@ async function startCamera() {
 
 
     /*
-     * START SCANNER
+     * START QR CAMERA
      */
 
     await scanner.start(
@@ -456,8 +459,12 @@ async function startCamera() {
 
       function(errorMessage) {
 
+        /*
+         * Normal continuous scanning messages.
+         */
+
         console.log(
-          "Scanning:",
+          "QR scanning:",
           errorMessage
         );
 
@@ -538,7 +545,9 @@ async function startCamera() {
     if (scanner) {
 
       try {
+
         await scanner.clear();
+
       } catch (e) {}
 
       scanner = null;
@@ -571,7 +580,9 @@ async function stopCamera() {
 
     } catch (error) {
 
-      console.log(error);
+      console.log(
+        error
+      );
 
     }
 
@@ -582,7 +593,9 @@ async function stopCamera() {
 
     } catch (error) {
 
-      console.log(error);
+      console.log(
+        error
+      );
 
     }
 
@@ -630,6 +643,16 @@ async function processQRCode(
     ).value;
 
 
+  /*
+   * QR can contain either:
+   *
+   * 1. Full Event Pass URL
+   *
+   * OR
+   *
+   * 2. Raw ticket token
+   */
+
   let token =
     String(
       qrText || ""
@@ -651,11 +674,7 @@ async function processQRCode(
 
 
   /*
-   * If QR contains:
-   *
-   * https://script.google.com/.../exec?ticket=TOKEN
-   *
-   * extract only TOKEN.
+   * Extract ticket token from full URL.
    */
 
   try {
@@ -725,7 +744,7 @@ async function processQRCode(
 
 
   /*
-   * Stop scanner after QR found.
+   * Stop camera after QR detected.
    */
 
   try {
@@ -748,7 +767,7 @@ async function processQRCode(
   } catch (error) {
 
     console.log(
-      "Scanner stop:",
+      "Scanner stop error:",
       error
     );
 
@@ -771,7 +790,7 @@ async function processQRCode(
 
 
   /*
-   * SEND TO APPS SCRIPT
+   * Send token to server.
    */
 
   sendToServer(
@@ -783,7 +802,7 @@ async function processQRCode(
 
 
 /* =========================================================
-   SEND TO APPS SCRIPT
+   SEND TO GOOGLE APPS SCRIPT
    ========================================================= */
 
 function sendToServer(
@@ -816,6 +835,10 @@ function sendToServer(
 
   let completed = false;
 
+
+  /*
+   * CALLBACK
+   */
 
   window[callbackName] =
     function(response) {
@@ -856,30 +879,38 @@ function sendToServer(
           "<div class='student-card'>" +
 
           "<p><b>🎟️ Ticket ID:</b> " +
+
           escapeHtml(
             response.ticketId ||
             "-"
           ) +
+
           "</p>" +
 
           "<p><b>🆔 Reg No:</b> " +
+
           escapeHtml(
             response.regNo ||
             "-"
           ) +
+
           "</p>" +
 
           "<p><b>👨‍🎓 Name:</b> " +
+
           escapeHtml(
             response.name ||
             "-"
           ) +
+
           "</p>" +
 
           "<p><b>📌 Action:</b> " +
+
           escapeHtml(
             action
           ) +
+
           "</p>" +
 
           "</div>"
@@ -900,6 +931,7 @@ function sendToServer(
         "success",
 
         "✅ " +
+
         escapeHtml(
           response.message ||
           "SCAN ALLOWED"
@@ -908,60 +940,76 @@ function sendToServer(
         "<div class='student-card'>" +
 
         "<p><b>🎟️ Ticket ID:</b> " +
+
         escapeHtml(
           response.ticketId ||
           "-"
         ) +
+
         "</p>" +
 
         "<p><b>🆔 Reg No:</b> " +
+
         escapeHtml(
           response.regNo ||
           "-"
         ) +
+
         "</p>" +
 
         "<p><b>👨‍🎓 Name:</b> " +
+
         escapeHtml(
           response.name ||
           "-"
         ) +
+
         "</p>" +
 
         "<p><b>🏫 Department:</b> " +
+
         escapeHtml(
           response.department ||
           "-"
         ) +
+
         "</p>" +
 
         "<p><b>📚 Year:</b> " +
+
         escapeHtml(
           response.year ||
           "-"
         ) +
+
         "</p>" +
 
         "<p><b>📌 Action:</b> " +
+
         escapeHtml(
           response.action ||
           action ||
           "-"
         ) +
+
         "</p>" +
 
         "<p><b>📅 Date:</b> " +
+
         escapeHtml(
           response.date ||
           "-"
         ) +
+
         "</p>" +
 
         "<p class='time'>🕐 " +
+
         escapeHtml(
           response.time ||
           "-"
         ) +
+
         "</p>" +
 
         "</div>"
@@ -988,7 +1036,7 @@ function sendToServer(
 
 
   /*
-   * Build request.
+   * Build API request.
    */
 
   const params =
@@ -1026,7 +1074,7 @@ function sendToServer(
 
 
   /*
-   * JSONP SCRIPT
+   * JSONP request.
    */
 
   const script =
@@ -1121,7 +1169,7 @@ function sendToServer(
 
 
 /* =========================================================
-   SCAN FROM IMAGE
+   SCAN QR FROM IMAGE
    ========================================================= */
 
 async function scanImage(
@@ -1172,6 +1220,7 @@ async function scanImage(
 
     input.value = "";
 
+
     processing = true;
 
 
@@ -1205,7 +1254,7 @@ async function scanImage(
 
 
 /* =========================================================
-   RESULT
+   DISPLAY RESULT
    ========================================================= */
 
 function showResult(
@@ -1245,10 +1294,18 @@ function updateCameraStatus(
   message
 ) {
 
-  document.getElementById(
-    "cameraStatus"
-  ).textContent =
-    message;
+  const element =
+    document.getElementById(
+      "cameraStatus"
+    );
+
+
+  if (element) {
+
+    element.textContent =
+      message;
+
+  }
 
 }
 
