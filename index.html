@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
   <meta charset="UTF-8">
 
   <meta
@@ -16,6 +18,7 @@
   </script>
 
   <style>
+
     * {
       box-sizing: border-box;
     }
@@ -25,13 +28,19 @@
       padding: 20px;
       font-family: Arial, sans-serif;
       background: #f4f6f8;
-      text-align: center;
       color: #111827;
+      text-align: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 700px;
+      margin: auto;
     }
 
     h1 {
       margin: 5px 0;
-      font-size: 30px;
+      font-size: 32px;
     }
 
     h2 {
@@ -39,21 +48,15 @@
       font-size: 25px;
     }
 
-    .container {
-      width: 100%;
-      max-width: 600px;
-      margin: auto;
-    }
-
     select,
     button {
       width: 100%;
-      padding: 15px;
+      min-height: 55px;
       margin: 8px 0;
+      padding: 15px;
+      border-radius: 12px;
       font-size: 17px;
-      border-radius: 10px;
-      border: 1px solid #ccc;
-      min-height: 52px;
+      border: 1px solid #d1d5db;
     }
 
     select {
@@ -62,15 +65,15 @@
     }
 
     button {
+      border: none;
       background: #111827;
       color: white;
-      border: none;
       font-weight: bold;
       cursor: pointer;
     }
 
     button:disabled {
-      background: #999;
+      background: #aaa;
       cursor: not-allowed;
     }
 
@@ -84,39 +87,43 @@
 
     #reader {
       width: 100%;
-      max-width: 500px;
+      max-width: 600px;
       margin: 20px auto;
       background: #000;
       border-radius: 15px;
       overflow: hidden;
-      min-height: 20px;
     }
 
     #reader video {
       width: 100% !important;
       height: auto !important;
-      max-height: 500px;
-      object-fit: cover;
       display: block;
+      object-fit: cover;
     }
 
     #reader img {
       max-width: 100%;
     }
 
+    .camera-status {
+      margin: 12px 0;
+      font-size: 16px;
+      color: #6b7280;
+    }
+
     #result {
+      display: none;
       margin-top: 20px;
       padding: 20px;
       border-radius: 15px;
-      display: none;
       font-size: 17px;
       line-height: 1.5;
-      word-wrap: break-word;
+      word-break: break-word;
     }
 
     .success {
-      background: #d1fae5;
-      color: #065f46;
+      background: #dcfce7;
+      color: #166534;
     }
 
     .error {
@@ -131,7 +138,7 @@
 
     .student-card {
       margin-top: 15px;
-      padding: 15px;
+      padding: 18px;
       background: white;
       border-radius: 12px;
       text-align: left;
@@ -139,7 +146,7 @@
     }
 
     .student-card p {
-      margin: 8px 0;
+      margin: 9px 0;
     }
 
     .time {
@@ -147,91 +154,136 @@
       font-weight: bold;
     }
 
-    .camera-status {
-      margin-top: 10px;
-      font-size: 14px;
-      color: #6b7280;
-    }
-
-    .hidden-file {
-      display: none;
-    }
-
     .note {
       margin-top: 15px;
-      padding: 12px;
+      padding: 14px;
       background: #fff7ed;
       color: #9a3412;
       border-radius: 10px;
       font-size: 14px;
-      line-height: 1.5;
     }
+
+    .hidden {
+      display: none;
+    }
+
   </style>
+
 </head>
+
 
 <body>
 
 <div class="container">
 
   <h1>🎟️ EVENT 2026</h1>
+
   <h2>QR SCANNER</h2>
 
+
+  <!-- ACTION -->
+
   <select id="action">
-    <option value="ENTRY">🚪 MAIN GATE - ENTRY</option>
-    <option value="LUNCH">🍛 LUNCH</option>
-    <option value="DINNER">🍽️ DINNER</option>
-    <option value="EXIT">🚪 MAIN GATE - CHECKOUT</option>
+
+    <option value="ENTRY">
+      🚪 MAIN GATE - ENTRY
+    </option>
+
+    <option value="LUNCH">
+      🍛 LUNCH
+    </option>
+
+    <option value="DINNER">
+      🍽️ DINNER
+    </option>
+
+    <option value="EXIT">
+      🚪 MAIN GATE - CHECKOUT
+    </option>
+
   </select>
 
-  <button id="startBtn" onclick="startScanner()">
+
+  <!-- START CAMERA -->
+
+  <button
+    id="startBtn"
+    onclick="startCamera()">
+
     📷 START CAMERA
+
   </button>
+
+
+  <!-- STOP CAMERA -->
 
   <button
     id="stopBtn"
     class="danger"
-    onclick="stopScanner()"
+    onclick="stopCamera()"
     disabled>
+
     ⛔ STOP CAMERA
+
   </button>
+
+
+  <!-- IMAGE SCAN -->
 
   <button
-    id="imageBtn"
     class="secondary"
-    onclick="document.getElementById('qrImageInput').click()">
+    onclick="document.getElementById('imageInput').click()">
+
     🖼️ SCAN QR FROM IMAGE
+
   </button>
 
+
   <input
-    id="qrImageInput"
-    class="hidden-file"
+    id="imageInput"
+    class="hidden"
     type="file"
     accept="image/*"
     onchange="scanImage(this)"
   >
 
+
+  <!-- QR READER -->
+
   <div id="reader"></div>
 
-  <div id="cameraStatus" class="camera-status">
+
+  <div
+    id="cameraStatus"
+    class="camera-status">
+
     Camera not started
+
   </div>
+
+
+  <!-- RESULT -->
 
   <div id="result"></div>
 
+
   <div class="note">
+
     📌 Select the action first, then scan the student's QR ticket.
+
   </div>
 
 </div>
 
+
 <script>
 
 /* =========================================================
-   APPS SCRIPT WEB APP URL
+   GOOGLE APPS SCRIPT WEB APP
    ========================================================= */
 
 const WEB_APP_URL =
-  "https://script.google.com/macros/s/AKfycbxnnB6qqtECATRSR_ySt-drR7RrTbEtxjRGB58SGtAzWJZ9Jhzy1ywTQJRZ73rDvHa2yw/exec";
+"https://script.google.com/macros/s/AKfycbxnnB6qqtECATRSR_ySt-drR7RrTbEtxjRGB58SGtAzWJZ9Jhzy1ywTQJRZ73rDvHa2yw/exec";
 
 
 /* =========================================================
@@ -239,99 +291,75 @@ const WEB_APP_URL =
    ========================================================= */
 
 let scanner = null;
+
 let scanning = false;
+
 let processing = false;
-let cameraStream = null;
-
-
-/* =========================================================
-   CAMERA PERMISSION
-   ========================================================= */
-
-async function requestCameraPermission() {
-
-  if (
-    !navigator.mediaDevices ||
-    !navigator.mediaDevices.getUserMedia
-  ) {
-
-    throw new Error(
-      "Camera API is not supported by this browser."
-    );
-  }
-
-  cameraStream =
-    await navigator.mediaDevices.getUserMedia({
-
-      video: {
-        facingMode: {
-          ideal: "environment"
-        }
-      },
-
-      audio: false
-
-    });
-
-
-  cameraStream
-    .getTracks()
-    .forEach(function(track) {
-      track.stop();
-    });
-
-
-  cameraStream = null;
-
-  return true;
-}
 
 
 /* =========================================================
    START CAMERA
    ========================================================= */
 
-async function startScanner() {
+async function startCamera() {
 
   if (scanning || processing) {
     return;
   }
 
+
   showResult(
     "info",
-    "📷 REQUESTING CAMERA...<br><br>" +
-    "Please allow camera access."
+    "📷 REQUESTING CAMERA..."
   );
 
-  updateCameraStatus(
-    "Requesting camera permission..."
-  );
 
   try {
 
-    await requestCameraPermission();
+    if (
+      !navigator.mediaDevices ||
+      !navigator.mediaDevices.getUserMedia
+    ) {
 
-  } catch (error) {
+      throw new Error(
+        "Camera API is not supported."
+      );
 
-    showResult(
-      "error",
-      "❌ CAMERA PERMISSION ERROR" +
-      "<br><br>" +
-      "On iPhone:<br>" +
-      "Settings → Apps → Safari → Camera → Allow" +
-      "<br><br>" +
-      "Then reload this page."
-    );
-
-    updateCameraStatus(
-      "Camera permission denied"
-    );
-
-    return;
-  }
+    }
 
 
-  try {
+    /*
+     * Request camera permission.
+     */
+
+    const stream =
+      await navigator.mediaDevices.getUserMedia({
+
+        video: {
+          facingMode: {
+            ideal: "environment"
+          }
+        },
+
+        audio: false
+
+      });
+
+
+    /*
+     * Stop temporary permission stream.
+     */
+
+    stream
+      .getTracks()
+      .forEach(function(track) {
+        track.stop();
+      });
+
+
+    /*
+     * Clear old scanner.
+     */
 
     if (scanner) {
 
@@ -348,9 +376,11 @@ async function startScanner() {
 
 
     const cameraConfig = {
+
       facingMode: {
         ideal: "environment"
       }
+
     };
 
 
@@ -358,34 +388,53 @@ async function startScanner() {
 
       fps: 10,
 
-      qrbox: function(
-        viewfinderWidth,
-        viewfinderHeight
-      ) {
+      qrbox:
+        function(
+          width,
+          height
+        ) {
 
-        let size =
-          Math.min(
-            viewfinderWidth,
-            viewfinderHeight
-          ) * 0.70;
+          let size =
+            Math.min(
+              width,
+              height
+            ) * 0.70;
 
-        size =
-          Math.max(size, 180);
 
-        size =
-          Math.min(size, 320);
+          size =
+            Math.max(
+              size,
+              180
+            );
 
-        return {
-          width: Math.floor(size),
-          height: Math.floor(size)
-        };
-      },
+
+          size =
+            Math.min(
+              size,
+              320
+            );
+
+
+          return {
+            width:
+              Math.floor(size),
+
+            height:
+              Math.floor(size)
+          };
+
+        },
 
       aspectRatio: 1.0,
 
       disableFlip: false
+
     };
 
+
+    /*
+     * START QR SCANNER
+     */
 
     await scanner.start(
 
@@ -399,12 +448,15 @@ async function startScanner() {
           return;
         }
 
+
         processing = true;
+
 
         console.log(
           "QR DETECTED:",
           decodedText
         );
+
 
         processQRCode(
           decodedText
@@ -414,8 +466,12 @@ async function startScanner() {
 
       function(errorMessage) {
 
+        /*
+         * Normal continuous scanning messages.
+         */
+
         console.log(
-          "QR scan:",
+          "QR scanning:",
           errorMessage
         );
 
@@ -444,8 +500,7 @@ async function startScanner() {
 
     showResult(
       "info",
-      "📷 CAMERA READY" +
-      "<br><br>" +
+      "📷 CAMERA READY<br><br>" +
       "Point the camera at the student's QR."
     );
 
@@ -453,11 +508,13 @@ async function startScanner() {
   } catch (error) {
 
     console.error(
-      "Scanner error:",
+      "Camera error:",
       error
     );
 
+
     scanning = false;
+
     processing = false;
 
 
@@ -471,32 +528,38 @@ async function startScanner() {
     ).disabled = true;
 
 
+    updateCameraStatus(
+      "Camera could not be started"
+    );
+
+
     showResult(
+
       "error",
+
       "❌ CAMERA ERROR" +
+
       "<br><br>" +
+
       escapeHtml(
         error.message ||
         String(error)
       )
+
     );
 
 
-    updateCameraStatus(
-      "Camera failed to start"
-    );
+    if (scanner) {
 
-
-    try {
-
-      if (scanner) {
+      try {
         await scanner.clear();
-      }
+      } catch (e) {}
 
-    } catch (e) {}
+      scanner = null;
+    }
 
-    scanner = null;
   }
+
 }
 
 
@@ -504,7 +567,7 @@ async function startScanner() {
    STOP CAMERA
    ========================================================= */
 
-async function stopScanner() {
+async function stopCamera() {
 
   processing = false;
 
@@ -517,9 +580,11 @@ async function stopScanner() {
         await scanner.stop();
       }
 
-    } catch (e) {
+    } catch (error) {
 
-      console.log(e);
+      console.log(
+        error
+      );
 
     }
 
@@ -528,9 +593,11 @@ async function stopScanner() {
 
       await scanner.clear();
 
-    } catch (e) {
+    } catch (error) {
 
-      console.log(e);
+      console.log(
+        error
+      );
 
     }
 
@@ -560,14 +627,17 @@ async function stopScanner() {
   document.getElementById(
     "reader"
   ).innerHTML = "";
+
 }
 
 
 /* =========================================================
-   PROCESS QR CODE
+   PROCESS QR
    ========================================================= */
 
-async function processQRCode(qrText) {
+async function processQRCode(
+  qrText
+) {
 
   const action =
     document.getElementById(
@@ -575,15 +645,28 @@ async function processQRCode(qrText) {
     ).value;
 
 
-  let rawValue =
-    String(qrText || "").trim();
+  /*
+   * QR can be:
+   *
+   * 1. Full Student Event Pass URL
+   *
+   * https://script.google.com/.../exec?ticket=TOKEN
+   *
+   * OR
+   *
+   * 2. Raw token
+   *
+   * TOKEN
+   */
 
 
   let token =
-    rawValue;
+    String(
+      qrText || ""
+    ).trim();
 
 
-  if (!rawValue) {
+  if (!token) {
 
     processing = false;
 
@@ -597,40 +680,34 @@ async function processQRCode(qrText) {
 
 
   /*
-   * NEW QR:
-   *
-   * https://script.google.com/.../exec?ticket=TOKEN
-   *
-   * Extract TOKEN.
-   *
-   * OLD QR:
-   *
-   * TOKEN
-   *
-   * Keep it unchanged.
+   * EXTRACT TOKEN FROM FULL URL
    */
 
   try {
 
     if (
-      rawValue.indexOf("http://") === 0 ||
-      rawValue.indexOf("https://") === 0
+      token.startsWith(
+        "http://"
+      ) ||
+      token.startsWith(
+        "https://"
+      )
     ) {
 
       const parsedUrl =
-        new URL(rawValue);
+        new URL(token);
 
 
-      const urlToken =
+      const ticketToken =
         parsedUrl.searchParams.get(
           "ticket"
         );
 
 
-      if (urlToken) {
+      if (ticketToken) {
 
         token =
-          urlToken;
+          ticketToken;
 
       }
 
@@ -639,15 +716,21 @@ async function processQRCode(qrText) {
   } catch (error) {
 
     console.log(
-      "Not a URL:",
+      "URL parsing:",
       error
     );
 
   }
 
 
+  /*
+   * Remove spaces.
+   */
+
   token =
-    String(token || "").trim();
+    String(
+      token || ""
+    ).trim();
 
 
   if (!token) {
@@ -665,14 +748,12 @@ async function processQRCode(qrText) {
 
   showResult(
     "info",
-    "⏳ VERIFYING TICKET..." +
-    "<br><br>" +
-    "Please wait..."
+    "⏳ VERIFYING TICKET..."
   );
 
 
   /*
-   * Stop camera after QR detection.
+   * Stop camera.
    */
 
   try {
@@ -690,45 +771,47 @@ async function processQRCode(qrText) {
 
       scanning = false;
 
-
-      document.getElementById(
-        "startBtn"
-      ).disabled = false;
-
-
-      document.getElementById(
-        "stopBtn"
-      ).disabled = true;
-
-
-      updateCameraStatus(
-        "QR detected — camera stopped"
-      );
     }
 
   } catch (error) {
 
     console.log(
-      "Scanner stop error:",
+      "Stop scanner:",
       error
     );
 
   }
 
 
+  document.getElementById(
+    "startBtn"
+  ).disabled = false;
+
+
+  document.getElementById(
+    "stopBtn"
+  ).disabled = true;
+
+
+  updateCameraStatus(
+    "QR detected — camera stopped"
+  );
+
+
   /*
-   * SEND TOKEN TO SERVER
+   * SEND TOKEN
    */
 
   sendToServer(
     token,
     action
   );
+
 }
 
 
 /* =========================================================
-   SEND TO APPS SCRIPT
+   SEND TO GOOGLE APPS SCRIPT
    ========================================================= */
 
 function sendToServer(
@@ -737,26 +820,23 @@ function sendToServer(
 ) {
 
   const scannerId =
-    "SCANNER-01";
+    "GITHUB-SCANNER-01";
 
 
   showResult(
     "info",
-    "⏳ VERIFYING TICKET..." +
-    "<br><br>" +
-    "Please wait..."
+    "⏳ CONTACTING EVENT SERVER..."
   );
 
 
   /*
-   * GitHub Pages cannot use google.script.run.
+   * Apps Script Web App uses JSONP.
    *
-   * We therefore use JSONP to call the
-   * Apps Script Web App.
+   * This works from GitHub Pages.
    */
 
   const callbackName =
-    "eventScannerCallback_" +
+    "eventCallback_" +
     Date.now() +
     "_" +
     Math.floor(
@@ -764,8 +844,17 @@ function sendToServer(
     );
 
 
+  let completed = false;
+
+
+  /*
+   * GLOBAL JSONP CALLBACK
+   */
+
   window[callbackName] =
     function(response) {
+
+      completed = true;
 
       processing = false;
 
@@ -784,7 +873,7 @@ function sendToServer(
 
 
         /*
-         * TICKET REJECTED
+         * INVALID / REJECTED
          */
 
         if (!response.success) {
@@ -796,36 +885,44 @@ function sendToServer(
             "❌ " +
             escapeHtml(
               response.message ||
-              "Ticket rejected"
+              "INVALID TICKET"
             ) +
 
             "<div class='student-card'>" +
 
-            "<p><b>🎟️ Ticket ID:</b> " +
+            "<p>" +
+            "<b>🎟️ Ticket ID:</b> " +
             escapeHtml(
-              response.ticketId || "-"
+              response.ticketId ||
+              "-"
             ) +
             "</p>" +
 
-            "<p><b>🆔 Reg No:</b> " +
+            "<p>" +
+            "<b>🆔 Reg No:</b> " +
             escapeHtml(
-              response.regNo || "-"
+              response.regNo ||
+              "-"
             ) +
             "</p>" +
 
-            "<p><b>👨‍🎓 Name:</b> " +
+            "<p>" +
+            "<b>👨‍🎓 Name:</b> " +
             escapeHtml(
-              response.name || "-"
+              response.name ||
+              "-"
             ) +
             "</p>" +
 
-            "<p><b>📌 Action:</b> " +
+            "<p>" +
+            "<b>📌 Action:</b> " +
             escapeHtml(
               action
             ) +
             "</p>" +
 
             "</div>"
+
           );
 
 
@@ -844,42 +941,53 @@ function sendToServer(
           "✅ " +
           escapeHtml(
             response.message ||
-            "SCAN SUCCESSFUL"
+            "SCAN ALLOWED"
           ) +
 
           "<div class='student-card'>" +
 
-          "<p><b>🎟️ Ticket ID:</b> " +
+          "<p>" +
+          "<b>🎟️ Ticket ID:</b> " +
           escapeHtml(
-            response.ticketId || "-"
+            response.ticketId ||
+            "-"
           ) +
           "</p>" +
 
-          "<p><b>🆔 Reg No:</b> " +
+          "<p>" +
+          "<b>🆔 Reg No:</b> " +
           escapeHtml(
-            response.regNo || "-"
+            response.regNo ||
+            "-"
           ) +
           "</p>" +
 
-          "<p><b>👨‍🎓 Name:</b> " +
+          "<p>" +
+          "<b>👨‍🎓 Name:</b> " +
           escapeHtml(
-            response.name || "-"
+            response.name ||
+            "-"
           ) +
           "</p>" +
 
-          "<p><b>🏫 Department:</b> " +
+          "<p>" +
+          "<b>🏫 Department:</b> " +
           escapeHtml(
-            response.department || "-"
+            response.department ||
+            "-"
           ) +
           "</p>" +
 
-          "<p><b>📚 Year:</b> " +
+          "<p>" +
+          "<b>📚 Year:</b> " +
           escapeHtml(
-            response.year || "-"
+            response.year ||
+            "-"
           ) +
           "</p>" +
 
-          "<p><b>📌 Action:</b> " +
+          "<p>" +
+          "<b>📌 Action:</b> " +
           escapeHtml(
             response.action ||
             action ||
@@ -887,52 +995,41 @@ function sendToServer(
           ) +
           "</p>" +
 
-          "<p><b>📅 Date:</b> " +
+          "<p>" +
+          "<b>📅 Date:</b> " +
           escapeHtml(
-            response.date || "-"
+            response.date ||
+            "-"
           ) +
           "</p>" +
 
-          "<p class='time'>🕐 " +
+          "<p class='time'>" +
+          "🕐 " +
           escapeHtml(
-            response.time || "-"
+            response.time ||
+            "-"
           ) +
           "</p>" +
 
           "</div>"
+
         );
 
 
       } finally {
 
-        /*
-         * Prepare for next student.
-         */
-
         setTimeout(
           function() {
 
-            showResult(
-              "info",
-              "📷 READY FOR NEXT STUDENT"
-            );
+            try {
+              delete window[
+                callbackName
+              ];
+            } catch (e) {}
 
           },
-          3000
+          5000
         );
-
-
-        /*
-         * Remove JSONP callback.
-         */
-
-        try {
-
-          delete window[
-            callbackName
-          ];
-
-        } catch (e) {}
 
       }
 
@@ -940,7 +1037,7 @@ function sendToServer(
 
 
   /*
-   * Build Apps Script API URL.
+   * CREATE REQUEST
    */
 
   const params =
@@ -977,6 +1074,10 @@ function sendToServer(
   );
 
 
+  /*
+   * JSONP SCRIPT
+   */
+
   const script =
     document.createElement(
       "script"
@@ -989,13 +1090,22 @@ function sendToServer(
     params.toString();
 
 
+  script.async = true;
+
+
   script.onerror =
     function() {
+
+      if (completed) {
+        return;
+      }
+
 
       processing = false;
 
 
       showResult(
+
         "error",
 
         "❌ CONNECTION ERROR" +
@@ -1007,17 +1117,20 @@ function sendToServer(
         "<br><br>" +
 
         "<small>" +
-        "Check that the Apps Script deployment is active and accessible." +
+
+        "Make sure your Apps Script Web App is deployed as:" +
+
+        "<br><b>Who has access: Anyone</b>" +
+
         "</small>"
+
       );
 
 
       try {
-
         delete window[
           callbackName
         ];
-
       } catch (e) {}
 
     };
@@ -1027,6 +1140,40 @@ function sendToServer(
     script
   );
 
+
+  /*
+   * Safety timeout.
+   */
+
+  setTimeout(
+    function() {
+
+      if (
+        !completed &&
+        processing
+      ) {
+
+        processing = false;
+
+
+        showResult(
+
+          "error",
+
+          "❌ SERVER TIMEOUT" +
+
+          "<br><br>" +
+
+          "The Apps Script Web App did not respond."
+
+        );
+
+      }
+
+    },
+    15000
+  );
+
 }
 
 
@@ -1034,7 +1181,9 @@ function sendToServer(
    SCAN QR FROM IMAGE
    ========================================================= */
 
-async function scanImage(input) {
+async function scanImage(
+  input
+) {
 
   if (
     !input.files ||
@@ -1054,6 +1203,10 @@ async function scanImage(input) {
     "🖼️ READING QR FROM IMAGE..."
   );
 
+
+  /*
+   * Stop camera if running.
+   */
 
   if (scanner) {
 
@@ -1076,6 +1229,7 @@ async function scanImage(input) {
     scanner = null;
 
     scanning = false;
+
   }
 
 
@@ -1103,6 +1257,7 @@ async function scanImage(input) {
 
     input.value = "";
 
+
     processing = true;
 
 
@@ -1121,6 +1276,7 @@ async function scanImage(input) {
 
     input.value = "";
 
+
     processing = false;
 
 
@@ -1132,15 +1288,17 @@ async function scanImage(input) {
 
       "<br><br>" +
 
-      "Please select a clear image of the student's QR code."
+      "Please select a clear QR image."
+
     );
 
   }
+
 }
 
 
 /* =========================================================
-   SHOW RESULT
+   RESULT
    ========================================================= */
 
 function showResult(
@@ -1169,6 +1327,7 @@ function showResult(
 
   result.style.display =
     "block";
+
 }
 
 
@@ -1192,6 +1351,7 @@ function updateCameraStatus(
       message;
 
   }
+
 }
 
 
@@ -1209,6 +1369,7 @@ function escapeHtml(
   ) {
 
     return "";
+
   }
 
 
@@ -1238,6 +1399,7 @@ function escapeHtml(
       /'/g,
       "&#039;"
     );
+
 }
 
 
